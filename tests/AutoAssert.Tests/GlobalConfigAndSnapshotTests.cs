@@ -3,6 +3,13 @@ using Xunit;
 
 namespace AutoAssert.Tests;
 
+[CollectionDefinition(AssertionConfigCollection.Name, DisableParallelization = true)]
+public class AssertionConfigCollection
+{
+    public const string Name = "Process-wide assertion configuration";
+}
+
+[Collection(AssertionConfigCollection.Name)]
 public class AssertionConfigTests
 {
     private class Person
