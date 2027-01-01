@@ -117,6 +117,8 @@ AutoAssert is designed to keep common usage nearly identical:
 | Exception | `act.Should().Throw<InvalidOperationException>();` | `act.Should().Throw<InvalidOperationException>();` |
 | Equivalency | `actual.Should().BeEquivalentTo(expected);` | `actual.Should().BeEquivalentTo(expected);` |
 
+`WithMessage` compares the whole message exactly. To migrate a wildcard assertion, use `WithMessageMatching` and check its pattern syntax. There are no `Invoking`/`Awaiting` helpers or `.Which` continuation: pass an `Action` or `Func<Task>` to the exception assertion, and assert on follow-up values separately. Equivalency options are limited to excluding members by name (at any depth) and requiring strict collection ordering.
+
 See deeper comparisons in [`docs/COMPARISON.md`](docs/COMPARISON.md).
 
 ## Recipes
@@ -151,6 +153,10 @@ The repository now includes reusable go-to-market assets:
 - [`docs/NUGET-LISTING.md`](docs/NUGET-LISTING.md) for listing copy and metadata guidance.
 - [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md) for release promotion checklist.
 - [`docs/METRICS.md`](docs/METRICS.md) for a simple download and retention measurement model.
+
+## Need help migrating?
+
+If your team is moving off AutoMapper, MediatR or FluentAssertions after their licence changes, I offer fixed-price migrations and licence reviews: [solidqualitysolutions.com/library-licence-migrations](https://www.solidqualitysolutions.com/library-licence-migrations/).
 
 ## License
 

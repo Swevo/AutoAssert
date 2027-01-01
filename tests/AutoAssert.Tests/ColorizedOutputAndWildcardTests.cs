@@ -2,6 +2,7 @@ using Xunit;
 
 namespace AutoAssert.Tests;
 
+[Collection(AssertionConfigCollection.Name)]
 public class ColorizedOutputTests : IDisposable
 {
     public ColorizedOutputTests() => AssertionConfig.UseColorizedOutput = false;
